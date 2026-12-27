@@ -1,0 +1,38 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template format_progressdashboard/card
+
+    Progress card for a block, embedded with the Generico filter.
+
+    Example context (json):
+    {
+        "coursename": "Wordfish English 1", "courseurl": "#", "total": 18, "done": 7, "progresspct": 39,
+        "haswords": true, "learned": 103, "totalwords": 250, "haslevel": true, "levelhtml": "Star Fish",
+        "hasnext": true, "nexturl": "#", "nextlabel": "Next", "nextname": "Lesson 8"
+    }
+}}
+<div class="format-progressdashboard fpd-card">
+    <a class="fpd-card-name" href="{{courseurl}}">{{coursename}}</a>
+    {{#haslevel}}<div class="fpd-card-level">{{{levelhtml}}}</div>{{/haslevel}}
+    <div class="fpd-card-figures">
+        {{#haswords}}<div class="fpd-card-figure"><strong>{{learned}}</strong> {{#str}}wordsof, format_progressdashboard, {{totalwords}}{{/str}}</div>{{/haswords}}
+        <div class="fpd-card-figure"><strong>{{done}}</strong> {{#str}}lessonsof, format_progressdashboard, {{total}}{{/str}}</div>
+    </div>
+    <div class="fpd-bar"><span style="width: {{progresspct}}%"></span></div>
+    {{#hasnext}}<a class="fpd-card-next" href="{{nexturl}}">{{nextlabel}}: {{nextname}}</a>{{/hasnext}}
+</div>

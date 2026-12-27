@@ -1,0 +1,78 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+{{!
+    @template format_progressdashboard/lesson
+
+    One lesson's page for students: the lesson's scene, its progress and its activities.
+    The lesson name is the page heading, so the banner does not repeat it. Activity names are
+    already formatted (format_string), so they are not escaped again.
+
+    Example context (json):
+    {
+        "name": "Unit 3", "scene": "#", "backurl": "#", "position": "Lesson 3 of 13", "isdone": false,
+        "donetext": "1 of 3", "segments": [{"done": true}, {"done": false}, {"done": false}], "summary": "",
+        "activities": [
+            {"name": "Vocabulary I", "modname": "Wordcards", "icon": "#", "url": "#", "isopen": true,
+             "isdone": true, "tracked": true, "action": "Again"},
+            {"name": "Vocabulary II", "modname": "Wordcards", "icon": "#", "url": "#", "isopen": true,
+             "isnext": true, "tracked": true, "action": "Continue"},
+            {"name": "Speaking", "modname": "MiniLesson", "icon": "#", "url": "#", "isopen": false,
+             "tracked": true, "availability": "Not available unless: ..."}
+        ]
+    }
+}}
+<div class="format-progressdashboard fpd-lesson">
+    <a class="fpd-back" href="{{backurl}}">{{#str}}backtojourney, format_progressdashboard{{/str}}</a>
+
+    <div class="fpd-banner" style="background-image: url('{{scene}}')">
+        <div class="fpd-banner-text">
+            <div class="fpd-banner-position">{{position}}</div>
+        </div>
+        <div class="fpd-segments fpd-banner-progress">
+            <span class="fpd-segbar" aria-hidden="true">{{#segments}}<span class="fpd-seg{{#done}} fpd-seg-done{{/done}}"></span>{{/segments}}</span>
+            <span class="fpd-segtext">{{#isdone}}{{#str}}lessondone, format_progressdashboard{{/str}}{{/isdone}}{{^isdone}}{{donetext}}{{/isdone}}</span>
+        </div>
+    </div>
+
+    {{#summary}}<div class="fpd-lesson-summary">{{{summary}}}</div>{{/summary}}
+
+    <ol class="fpd-activities">
+        {{#activities}}
+        {{#isnote}}
+        <li class="fpd-note">{{{content}}}</li>
+        {{/isnote}}
+        {{^isnote}}
+        <li class="fpd-activity{{#isdone}} fpd-activity-done{{/isdone}}{{#isnext}} fpd-activity-next{{/isnext}}{{^isopen}} fpd-activity-locked{{/isopen}}">
+            {{#isopen}}<a class="fpd-activity-link" href="{{url}}">{{/isopen}}
+            {{^isopen}}<div class="fpd-activity-link">{{/isopen}}
+                <span class="fpd-activity-icon"><img src="{{icon}}" alt=""></span>
+                <span class="fpd-activity-text">
+                    <span class="fpd-activity-name">{{{name}}}</span>
+                    <span class="fpd-activity-type">{{modname}}</span>
+                    {{#availability}}<span class="fpd-activity-availability">{{{availability}}}</span>{{/availability}}
+                </span>
+                {{#isdone}}<span class="fpd-activity-state fpd-tick" aria-hidden="true"></span><span class="visually-hidden">{{#str}}activitydone, format_progressdashboard{{/str}}</span>{{/isdone}}
+                {{^isopen}}<span class="fpd-activity-state fpd-mark-lock" aria-hidden="true"></span><span class="visually-hidden">{{#str}}activitylocked, format_progressdashboard{{/str}}</span>{{/isopen}}
+                {{#action}}<span class="fpd-activity-action">{{action}}</span>{{/action}}
+            {{#isopen}}</a>{{/isopen}}
+            {{^isopen}}</div>{{/isopen}}
+        </li>
+        {{/isnote}}
+        {{/activities}}
+    </ol>
+</div>

@@ -1,0 +1,150 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template format_progressdashboard/dashboard
+
+    The student's progress dashboard on the course page.
+
+    Example context (json):
+    {
+        "isteacher": false, "haslessons": true, "total": 18, "done": 7, "progresspct": 39, "progressdeg": 140,
+        "haswords": true, "learned": 103, "totalwords": 250, "learnedpct": 41, "statcount": 3,
+        "haslevel": true, "levelhtml": "Star Fish", "hasfree": true, "freeurl": "#", "freelocked": false, "freelockedhint": "", "besidehtml": "",
+        "hasnext": true, "nexturl": "#", "nextlabel": "Next", "nextsub": "Go to Lesson 8", "cols": 3,
+        "cells": [{"isblank": true}, {"isdone": true, "name": "Lesson 1", "url": "#", "scene": "#"},
+            {"isnext": true, "name": "Lesson 2", "url": "#", "scene": "#", "partial": true, "segments": [{"done": true}, {"done": false}],
+            "donetext": "1 of 2", "caption": "In progress"}],
+        "haslocked": true, "lockedcount": 1, "locked": [{"name": "Lesson 3", "scene": "#", "lockedlabel": "Lesson 3, locked"}]
+    }
+}}
+<div class="format-progressdashboard fpd-dashboard">
+    {{#isteacher}}
+        <div class="alert alert-info">{{#str}}teachernotice, format_progressdashboard{{/str}}</div>
+    {{/isteacher}}
+    {{^haslessons}}
+        <div class="alert alert-warning">{{#str}}nolessons, format_progressdashboard{{/str}}</div>
+    {{/haslessons}}
+    {{#haslessons}}
+    <section class="fpd-stats fpd-stats-{{statcount}}" aria-label="{{#str}}progress, format_progressdashboard{{/str}}">
+        {{#haswords}}
+        <div class="fpd-stat">
+            <h3 class="fpd-stat-title">{{#str}}learned, format_progressdashboard{{/str}}</h3>
+            <div class="fpd-bubble">{{learned}}</div>
+            <div class="fpd-stat-main">{{#str}}learnedof, format_progressdashboard, {"learned": "{{learned}}", "total": "{{totalwords}}"}{{/str}}</div>
+            <div class="fpd-bar"><span style="width: {{learnedpct}}%"></span></div>
+        </div>
+        {{/haswords}}
+        <div class="fpd-stat">
+            <h3 class="fpd-stat-title">{{#str}}progress, format_progressdashboard{{/str}}</h3>
+            <div class="fpd-ring" style="--fpd-deg: {{progressdeg}}deg"><span>{{progresspct}}%</span></div>
+            <div class="fpd-stat-main">{{#str}}lessonsdone, format_progressdashboard, {"done": "{{done}}", "total": "{{total}}"}{{/str}}</div>
+        </div>
+        {{#haslevel}}
+        <div class="fpd-stat">
+            <h3 class="fpd-stat-title">{{#str}}level, format_progressdashboard{{/str}}</h3>
+            <div class="fpd-level">{{{levelhtml}}}</div>
+        </div>
+        {{/haslevel}}
+    </section>
+
+    <div class="fpd-actions">
+        {{#hasfree}}
+            {{^freelocked}}
+                <a class="fpd-free" href="{{freeurl}}">
+                    <svg class="fpd-free-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+                    {{#str}}freepractice, format_progressdashboard{{/str}}
+                </a>
+            {{/freelocked}}
+            {{#freelocked}}
+                <span class="fpd-free fpd-free-locked" role="link" aria-disabled="true" title="{{freelockedhint}}">
+                    <svg class="fpd-free-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+                    {{#str}}freepractice, format_progressdashboard{{/str}}
+                    <span class="visually-hidden">{{freelockedhint}}</span>
+                </span>
+            {{/freelocked}}
+        {{/hasfree}}
+        {{#besidehtml}}<div class="fpd-beside">{{{besidehtml}}}</div>{{/besidehtml}}
+        {{#hasnext}}
+        <div class="fpd-actions-right">
+            <a class="fpd-next" href="{{nexturl}}">{{nextlabel}}</a>
+            <div class="fpd-next-sub">{{nextsub}}</div>
+        </div>
+        {{/hasnext}}
+        {{#alldone}}
+        <div class="fpd-actions-right"><div class="fpd-next-sub">{{#str}}alldone, format_progressdashboard{{/str}}</div></div>
+        {{/alldone}}
+    </div>
+
+    <div class="fpd-heading">
+        <h2>{{#str}}journey, format_progressdashboard{{/str}}</h2>
+        <div class="fpd-hint">{{#str}}journeyhint, format_progressdashboard{{/str}}</div>
+    </div>
+    <div class="fpd-grid" style="--fpd-cols: {{cols}}">
+        {{#cells}}
+        <div class="fpd-cell">
+            {{#isdone}}
+                <a class="fpd-tile fpd-tile-done" href="{{url}}">
+                    <img src="{{scene}}" alt="">
+                    <span class="fpd-tick" aria-hidden="true"></span>
+                </a>
+                <div class="fpd-label"><a href="{{url}}">{{name}}</a></div>
+            {{/isdone}}
+            {{#isnext}}
+                <a class="fpd-tile fpd-tile-next" href="{{url}}" aria-label="{{name}}: {{caption}}">
+                    <img src="{{scene}}" alt="">
+                    <span class="fpd-mark fpd-mark-arrow" aria-hidden="true"></span>
+                    {{#partial}}
+                    <span class="fpd-segments" aria-hidden="true">
+                        <span class="fpd-segbar">{{#segments}}<span class="fpd-seg{{#done}} fpd-seg-done{{/done}}"></span>{{/segments}}</span>
+                        <span class="fpd-segtext">{{donetext}}</span>
+                    </span>
+                    {{/partial}}
+                </a>
+                <div class="fpd-label">{{name}}</div>
+                <div class="fpd-caption">{{caption}}</div>
+            {{/isnext}}
+            {{#isplaceholder}}
+                <div class="fpd-tile fpd-tile-placeholder" aria-hidden="true"><span class="fpd-dots"></span></div>
+                {{#placeholdertext}}<div class="fpd-caption fpd-placeholder-text">{{placeholdertext}}</div>{{/placeholdertext}}
+            {{/isplaceholder}}
+            {{#isalldone}}
+                <div class="fpd-tile fpd-tile-alldone">{{#str}}coursecomplete, format_progressdashboard{{/str}}</div>
+            {{/isalldone}}
+        </div>
+        {{/cells}}
+    </div>
+
+    {{#haslocked}}
+    <div class="fpd-heading fpd-heading-locked">
+        <h2>{{#str}}stilltoexplore, format_progressdashboard{{/str}}</h2>
+        <div class="fpd-hint">{{#str}}stilltoexplorehint, format_progressdashboard, {{lockedcount}}{{/str}}</div>
+    </div>
+    <div class="fpd-grid" style="--fpd-cols: {{cols}}">
+        {{#locked}}
+        <div class="fpd-cell">
+            <div class="fpd-tile fpd-tile-locked">
+                <img src="{{scene}}" alt="">
+                <span class="fpd-mark fpd-mark-lock" aria-hidden="true"></span>
+                <span class="visually-hidden">{{lockedlabel}}</span>
+            </div>
+            <div class="fpd-label fpd-label-locked" aria-hidden="true">{{name}}</div>
+        </div>
+        {{/locked}}
+    </div>
+    {{/haslocked}}
+    {{/haslessons}}
+</div>
