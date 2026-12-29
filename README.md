@@ -80,7 +80,7 @@ Then choose **Progress dashboard** as the course format in a course's settings.
   - Text the teacher puts beside Free practice, for example a language chooser.
   - **Begin / Next / Continue** goes straight into the next unfinished activity.
 - **Your journey:** a tile for each lesson done, and for the next lesson. Tiles are laid out newest
-  first, so the student's next lesson is always first in the top row and they never need to scroll
+  first, so the student's next lesson is always at the end of the top row and they never need to scroll
   to find it; their most recent lessons are near the top. A done tile has a tick, and the next tile
   has an arrow and, when the lesson is part done, a bar showing how far ("1 of 4").
 - **Upcoming lessons:** the lessons after the next one, as locked tiles, so the page does not change
